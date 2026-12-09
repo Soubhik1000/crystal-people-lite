@@ -21,7 +21,7 @@ small,.muted{color:var(--muted)} small{display:block;font-size:13px}
 .chip.low,.pill.low{background:var(--low-bg);color:var(--low)} .chip.neutral{background:#eaeff2;color:var(--muted)}
 .note{font-size:14px;margin-top:12px} .note.error{color:var(--low)} .note.success{color:var(--good)}
 .field{display:block;margin-bottom:14px} .field span{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
-input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff}
 textarea{resize:vertical}
 
 /* shell */
@@ -74,6 +74,24 @@ textarea{resize:vertical}
 .brand.light{position:absolute;top:32px;left:56px}
 .login-main{display:grid;place-items:center;padding:24px} .login-card{width:100%;max-width:380px;padding:28px}
 .login-card h2{margin-bottom:18px;font-size:22px} .demo{display:grid;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+
+/* HR chat */
+.chat-fab{position:fixed;right:24px;bottom:24px;z-index:20;border-radius:999px;padding:12px 20px;box-shadow:0 8px 24px rgba(15,42,56,.25)}
+.chat-panel{position:fixed;right:24px;bottom:24px;z-index:30;width:400px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 48px);display:flex;flex-direction:column;padding:0;overflow:hidden;box-shadow:0 16px 48px rgba(15,42,56,.28)}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--navy);color:#fff}
+.chat-head .btn.ghost{color:#cfe3ea}
+.chat-body{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.msg{max-width:90%;padding:10px 13px;border-radius:12px;font-size:14px}
+.msg p+p{margin-top:6px}
+.msg.user{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.bot li{list-style:disc;margin-left:18px}
+.msg.err{color:var(--low)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tools .chip{font-size:12px}
+.suggest-list{display:grid;gap:8px}
+.suggest-list .btn{text-align:left}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
 
 @media (max-width:860px){
   .split,.stats,.login{grid-template-columns:1fr} .login-side{padding:72px 24px 32px} .brand.light{left:24px}

@@ -16,3 +16,11 @@ export const scoreTone = (n) => (n >= 4 ? "good" : n >= 3 ? "ok" : "low");
 
 export const initials = (name) =>
   name.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase();
+
+export const recentMonths = (n = 12) => {
+  const d = new Date();
+  return Array.from({ length: n }, (_, i) => {
+    const m = new Date(d.getFullYear(), d.getMonth() - i, 1);
+    return `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, "0")}`;
+  });
+};

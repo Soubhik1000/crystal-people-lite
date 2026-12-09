@@ -2,9 +2,10 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useSession } from "@/lib/auth";
-import { average, currentMonth, initials, monthLabel, scoreTone } from "@/lib/utils";
+import { average, currentMonth, initials, monthLabel, scoreTone, recentMonths } from "@/lib/utils";
 import Shell from "@/components/Shell";
 import ReviewForm from "@/components/ReviewForm";
+import HrChat from "@/components/HrChat";
 
 export default function ManagerPage() {
   const user = useSession("manager");
@@ -21,7 +22,7 @@ export default function ManagerPage() {
     ]);
 
     if (emp.error || rev.error) return setError("Couldn't load data. Check your Supabase settings.");
-    
+
     // if (emp.error || rev.error) {
     //   console.error(emp.error, rev.error);
     //   return setError(`Couldn't load data: ${(emp.error || rev.error).message}`);
@@ -42,8 +43,15 @@ export default function ManagerPage() {
       <div className="stats">
         <div className="card stat"><b>{reviews.length}/{employees.length}</b><span>Reviewed in {monthLabel(month)}</span></div>
         <div className="card stat"><b>{pending}</b><span>Still waiting for a review</span></div>
+
+        {/* <label className="card stat month"><span>Review month</span>
+          <input type="month" value={month} max={currentMonth()} onChange={(e) => e.target.value && setMonth(e.target.value)} /></label> */}
+
         <label className="card stat month"><span>Review month</span>
-          <input type="month" value={month} max={currentMonth()} onChange={(e) => e.target.value && setMonth(e.target.value)} /></label>
+          <select value={month} onChange={(e) => setMonth(e.target.value)}>
+            {recentMonths().map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
+          </select>
+        </label>
       </div>
 
       {error && <p className="note error">{error}</p>}
@@ -65,6 +73,7 @@ export default function ManagerPage() {
           ? <ReviewForm employee={selected} month={month} existing={byEmployee[selected.id]} managerId={user.id} onSaved={load} />
           : <div className="card empty">Select a team member to start a review.</div>}
       </div>
+      <HrChat />
     </Shell>
   );
 }
