@@ -93,6 +93,26 @@ textarea{resize:vertical}
 .suggest-list .btn{text-align:left}
 .chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
 
+/* chart */
+.chart{width:100%;height:auto;margin-top:8px}
+.chart .grid{stroke:var(--line)} .chart .axis{fill:var(--muted);font-size:12px}
+.chart .val{fill:var(--ink);font-size:12px;font-weight:600}
+.chart .line{fill:none;stroke:var(--brand);stroke-width:2.5}
+.chart .pt{stroke:#fff;stroke-width:2}
+.pt.good{fill:var(--good)} .pt.ok{fill:#d99a1c} .pt.low{fill:var(--low)}
+.ai-summary + .card{margin-top:16px}
+
+/* manager extras */
+.stack{display:grid;gap:16px}
+.plan{border-left:4px solid var(--low)}
+.plan ol{margin:10px 0 10px 20px} .plan li{margin-bottom:6px}
+.ai-panel.stale{opacity:.65}
+
+/* skeletons */
+.skeleton{border-radius:10px;background:linear-gradient(90deg,#e9eff3 25%,#f5f8fa 50%,#e9eff3 75%);background-size:200% 100%;animation:shimmer 1.3s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skeleton{animation:none}}
+
 @media (max-width:860px){
   .split,.stats,.login{grid-template-columns:1fr} .login-side{padding:72px 24px 32px} .brand.light{left:24px}
   .topbar{padding:12px 16px} .who div{display:none} .list{max-height:320px}

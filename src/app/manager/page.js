@@ -6,6 +6,7 @@ import { average, currentMonth, initials, monthLabel, scoreTone, recentMonths } 
 import Shell from "@/components/Shell";
 import ReviewForm from "@/components/ReviewForm";
 import HrChat from "@/components/HrChat";
+import ImprovementPlan from "@/components/ImprovementPlan";
 
 export default function ManagerPage() {
   const user = useSession("manager");
@@ -58,6 +59,10 @@ export default function ManagerPage() {
 
       <div className="split">
         <div className="card list">
+          {!employees.length && !error && Array.from({ length: 8 }).map((_, i) => (
+            <div key={i} className="skeleton" style={{ height: 52, margin: "6px 0" }} />
+          ))}
+          
           {employees.map((e) => {
             const r = byEmployee[e.id];
             return (
@@ -69,9 +74,22 @@ export default function ManagerPage() {
             );
           })}
         </div>
-        {selected
+
+        {/* {selected
           ? <ReviewForm employee={selected} month={month} existing={byEmployee[selected.id]} managerId={user.id} onSaved={load} />
-          : <div className="card empty">Select a team member to start a review.</div>}
+          : <div className="card empty">Select a team member to start a review.</div>} */}
+
+        {selected ? (
+          <div className="stack">
+            <ReviewForm employee={selected} month={month} existing={byEmployee[selected.id]} managerId={user.id} onSaved={load} />
+            {byEmployee[selected.id] && average(byEmployee[selected.id]) < 3 && (
+              <ImprovementPlan employee={selected} review={byEmployee[selected.id]} />
+            )}
+          </div>
+        ) : (
+          <div className="card empty">Select a team member to start a review.</div>
+        )}
+
       </div>
       <HrChat />
     </Shell>

@@ -54,6 +54,18 @@ select id, month, q, a, t,
 from s
 on conflict (employee_id, month) do nothing;
 
+create table if not exists ai_summaries (
+  employee_id text primary key references employees(id),
+  signature text not null,
+  trend text not null,
+  summary text not null,
+  actions jsonb not null default '[]',
+  created_at timestamptz not null default now()
+);
+alter table ai_summaries enable row level security;
+create policy "proto_all_ai_summaries" on ai_summaries for all using (true) with check (true);
+grant select, insert, update, delete on public.ai_summaries to anon, authenticated;
+
 grant usage on schema public to anon, authenticated;
 grant select, insert, update, delete on public.employees to anon, authenticated;
 grant select, insert, update, delete on public.reviews to anon, authenticated;

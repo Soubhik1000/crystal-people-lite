@@ -24,6 +24,7 @@ export default function ReviewForm({ employee, month, existing, managerId, onSav
   }, [employee.id, month, existing]);
 
   const complete = Object.values(scores).every((v) => v > 0) && comment.trim().length >= 10;
+  const stale = ai && !ai.error && ai.snap !== JSON.stringify({ scores, comment });
 
   async function checkWithAI() {
     setChecking(true); setAi(null);
@@ -33,7 +34,8 @@ export default function ReviewForm({ employee, month, existing, managerId, onSav
         body: JSON.stringify({ name: employee.name, scores, comment }),
       });
       const data = await res.json();
-      setAi(res.ok ? data : { error: data.error });
+      // setAi(res.ok ? data : { error: data.error });
+      setAi(res.ok ? { ...data, snap: JSON.stringify({ scores, comment }) } : { error: data.error });
     } catch { setAi({ error: "AI check is unavailable right now." }); }
     setChecking(false);
   }
@@ -79,7 +81,9 @@ export default function ReviewForm({ employee, month, existing, managerId, onSav
       {msg && <p className={`note ${msg.type}`}>{msg.text}</p>}
 
       {ai && (
-        <div className="ai-panel">
+        // <div className="ai-panel">
+        <div className={`ai-panel ${stale ? "stale" : ""}`}>
+          {stale && <p className="note error">You've edited the feedback since this check. Run it again to refresh.</p>}
           {ai.error ? <p className="note error">{ai.error}</p> : (
             <>
               <div className="ai-flags">
