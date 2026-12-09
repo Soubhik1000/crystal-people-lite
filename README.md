@@ -174,18 +174,3 @@ I wanted AI to sit inside the review workflow, not beside it. A button that only
 4. **Rate limiting and usage tracking** on the AI routes to protect the free quota.
 5. **Manager reminders** when reviews are still pending near the end of the month, and a team-level trend view.
 6. **Human-in-the-loop by design.** AI suggestions are never saved automatically. I would keep that rule and add a record of when a manager accepted an AI rewrite.
-
----
-
-## Screenshots to add
-
-Save images in `docs/screenshots/` with these names:
-
-| File | What to capture |
-|---|---|
-| `01-login.png` | Login page |
-| `02-manager-dashboard.png` | Manager page with an employee selected |
-| `03-ai-feedback-check.png` | AI check panel showing a rewrite suggestion |
-| `04-improvement-plan.png` | Improvement plan card for a low scorer |
-| `05-hr-assistant.png` | HR chat answering a question, with "Checked:" chips visible |
-| `06-employee-dashboard.png` | Employee page with summary, chart and timeline |
